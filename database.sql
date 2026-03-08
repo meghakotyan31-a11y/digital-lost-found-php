@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS lostfound;
+USE lostfound;
+
+CREATE TABLE IF NOT EXISTS users(
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+email VARCHAR(100),
+phone VARCHAR(20),
+password VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS items(
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(200),
+description TEXT,
+category VARCHAR(100),
+location VARCHAR(100),
+date DATE,
+image VARCHAR(255),
+type ENUM('lost','found'),
+user_id INT
+);
+
+CREATE TABLE IF NOT EXISTS claims(
+id INT AUTO_INCREMENT PRIMARY KEY,
+item_id INT,
+user_id INT,
+proof TEXT,
+status VARCHAR(50) DEFAULT 'Pending'
+);
